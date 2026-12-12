@@ -1,0 +1,17 @@
+server:
+  port: 8761
+
+spring:
+  application:
+    name: eureka-server
+
+eureka:
+  instance:
+    hostname: localhost
+  client:
+    # The server itself does not register with or fetch from another Eureka server
+    register-with-eureka: false
+    fetch-registry: false
+  server:
+    # Development setting: removes stopped services from the dashboard quickly
+    enable-self-preservation: false

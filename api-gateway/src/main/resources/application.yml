@@ -1,0 +1,53 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: api-gateway
+  cloud:
+    gateway:
+      # Allow a browser front end (if you build one) to call the gateway
+      globalcors:
+        cors-configurations:
+          '[/**]':
+            allowedOrigins: "*"
+            allowedMethods: "*"
+            allowedHeaders: "*"
+      # "lb://name" = look the service up in Eureka by its spring.application.name
+      routes:
+        - id: user-service
+          uri: lb://user-service
+          predicates:
+            - Path=/api/users/**
+
+        - id: device-service
+          uri: lb://device-service
+          predicates:
+            - Path=/api/devices/**
+
+        - id: collection-service
+          uri: lb://collection-service
+          predicates:
+            - Path=/api/collections/**
+
+        - id: recycler-service
+          uri: lb://recycler-service
+          predicates:
+            - Path=/api/recyclers/**
+
+        - id: tracking-service
+          uri: lb://tracking-service
+          predicates:
+            - Path=/api/tracking/**
+
+        - id: rewards-service
+          uri: lb://rewards-service
+          predicates:
+            - Path=/api/rewards/**,/api/impact/**
+
+eureka:
+  client:
+    service-url:
+      defaultZone: http://localhost:8761/eureka/
+  instance:
+    prefer-ip-address: true

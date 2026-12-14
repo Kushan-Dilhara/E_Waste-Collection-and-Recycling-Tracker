@@ -2,8 +2,10 @@ package com.ewaste.trackingservice.service;
 
 import com.ewaste.trackingservice.dto.CustodyEventRequest;
 import com.ewaste.trackingservice.dto.CustodyEventResponse;
+import com.ewaste.trackingservice.exception.BusinessRuleException;
 import com.ewaste.trackingservice.exception.ResourceNotFoundException;
 import com.ewaste.trackingservice.model.CustodyEvent;
+import com.ewaste.trackingservice.model.CustodyStage;
 import com.ewaste.trackingservice.repository.CustodyEventRepository;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -23,6 +25,7 @@ public class TrackingServiceImpl implements TrackingService {
 
     @Override
     public CustodyEventResponse recordEvent(CustodyEventRequest request) {
+        checkStageOrder(request.deviceId(), request.stage());
 
         CustodyEvent event = new CustodyEvent(
                 request.deviceId(),
@@ -54,6 +57,12 @@ public class TrackingServiceImpl implements TrackingService {
     public CustodyEventResponse updateEvent(Long id, CustodyEventRequest request) {
         CustodyEvent event = findEventOrThrow(id);
 
+        // Section 3: Custody Chain Order
+        if (!event.getDeviceId().equals(request.deviceId()) || event.getStage() != request.stage()) {
+            throw new BusinessRuleException("The device and stage of a recorded event cannot be changed. "
+                    + "Record a new event instead");
+        }
+
         event.updateDetails(request.handledBy(), request.location(), request.note());
         return CustodyEventResponse.from(eventRepository.saveAndFlush(event));
     }
@@ -62,6 +71,19 @@ public class TrackingServiceImpl implements TrackingService {
     public void deleteEvent(Long id) {
         CustodyEvent event = findEventOrThrow(id);
         eventRepository.delete(event);
+    }
+
+    // Section 3: Custody Chain Order
+    private void checkStageOrder(Long deviceId, CustodyStage newStage) {
+        CustodyStage lastStage = eventRepository.findTopByDeviceIdOrderByIdDesc(deviceId)
+                .map(CustodyEvent::getStage)
+                .orElse(null);
+
+        if (!newStage.canFollow(lastStage)) {
+            String last = lastStage == null ? "no events yet" : "last stage " + lastStage;
+            throw new BusinessRuleException("Device " + deviceId + " cannot move to " + newStage + " (" + last
+                    + "). The order is COLLECTED_FROM_USER, IN_TRANSIT, AT_FACILITY, RECYCLED");
+        }
     }
 
     private CustodyEvent findEventOrThrow(Long id) {

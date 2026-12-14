@@ -12,17 +12,12 @@ import org.springframework.transaction.annotation.Transactional;
 
 import java.util.List;
 
-/**
- * Service layer: all business rules live here (not in the controller).
- * OOP: POLYMORPHISM - this class is used through the UserService interface.
- */
 @Service
 @Transactional
 public class UserServiceImpl implements UserService {
 
     private final UserRepository userRepository;
 
-    // Constructor injection: Spring passes in the repository automatically
     public UserServiceImpl(UserRepository userRepository) {
         this.userRepository = userRepository;
     }
@@ -87,7 +82,6 @@ public class UserServiceImpl implements UserService {
                 request.city(),
                 request.userType());
 
-        // saveAndFlush writes to the database now, so updatedAt in the response is the new value
         return UserResponse.from(userRepository.saveAndFlush(user));
     }
 
@@ -96,8 +90,6 @@ public class UserServiceImpl implements UserService {
         User user = findUserOrThrow(id);
         userRepository.delete(user);
     }
-
-    // ---------- private helpers ----------
 
     private User findUserOrThrow(Long id) {
         return userRepository.findById(id)

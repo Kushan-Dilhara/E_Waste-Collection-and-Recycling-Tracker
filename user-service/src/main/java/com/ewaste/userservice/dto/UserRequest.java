@@ -7,11 +7,6 @@ import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Pattern;
 import jakarta.validation.constraints.Size;
 
-/**
- * The JSON body a client sends to create or update a user.
- * The annotations are checked automatically when the controller uses @Valid.
- * If any rule fails, GlobalExceptionHandler returns HTTP 400 with the messages below.
- */
 public record UserRequest(
 
         @NotBlank(message = "Full name is required")

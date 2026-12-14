@@ -5,10 +5,6 @@ import com.ewaste.userservice.model.UserType;
 
 import java.time.LocalDateTime;
 
-/**
- * The JSON returned to clients. We never return the @Entity directly:
- * the response DTO decides exactly which fields leave the service.
- */
 public record UserResponse(
         Long id,
         String fullName,
@@ -21,7 +17,6 @@ public record UserResponse(
         LocalDateTime updatedAt
 ) {
 
-    /** Converts an entity into a response DTO. */
     public static UserResponse from(User user) {
         return new UserResponse(
                 user.getId(),

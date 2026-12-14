@@ -7,11 +7,6 @@ import org.springframework.stereotype.Repository;
 
 import java.util.List;
 
-/**
- * Repository layer: talks to the database.
- * JpaRepository already gives us save, findById, findAll, delete ...
- * Spring writes the SQL for the extra methods below from their NAMES.
- */
 @Repository
 public interface UserRepository extends JpaRepository<User, Long> {
 

@@ -21,10 +21,6 @@ import org.springframework.web.bind.annotation.RestController;
 
 import java.util.List;
 
-/**
- * Controller layer: receives HTTP requests and returns HTTP responses.
- * It contains NO business logic - it just calls the service.
- */
 @RestController
 @RequestMapping("/api/users")
 @Tag(name = "Users", description = "Register and manage households, businesses and schools")

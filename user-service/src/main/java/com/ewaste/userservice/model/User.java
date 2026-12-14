@@ -7,15 +7,6 @@ import jakarta.persistence.EnumType;
 import jakarta.persistence.Enumerated;
 import jakarta.persistence.Table;
 
-/**
- * A person or organisation that recycles devices.
- *
- * OOP:
- *  - INHERITANCE: extends BaseEntity, so it automatically has id, createdAt, updatedAt.
- *  - ENCAPSULATION: all fields are private; there are no public setters.
- *    The only way to change a user is updateDetails(), which keeps the data consistent
- *    (e.g. the email is always stored in lower case).
- */
 @Entity
 @Table(name = "users")
 public class User extends BaseEntity {
@@ -39,7 +30,6 @@ public class User extends BaseEntity {
     @Column(nullable = false, length = 20)
     private UserType userType;
 
-    /** Required by JPA. Not for use in our own code. */
     protected User() {
     }
 
@@ -47,7 +37,6 @@ public class User extends BaseEntity {
         updateDetails(fullName, email, phone, address, city, userType);
     }
 
-    /** The single place where a user's details are changed. */
     public void updateDetails(String fullName, String email, String phone, String address, String city, UserType userType) {
         this.fullName = fullName.trim();
         this.email = email.trim().toLowerCase();

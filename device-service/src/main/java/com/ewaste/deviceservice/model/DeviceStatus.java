@@ -4,5 +4,10 @@ package com.ewaste.deviceservice.model;
 public enum DeviceStatus {
     REGISTERED,
     COLLECTED,
-    RECYCLED
+    RECYCLED;
+
+    // Section 3: Device Status Rules
+    public boolean canMoveTo(DeviceStatus next) {
+        return next.ordinal() == this.ordinal() + 1;
+    }
 }

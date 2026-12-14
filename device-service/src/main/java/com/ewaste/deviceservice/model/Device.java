@@ -59,6 +59,11 @@ public class Device extends BaseEntity {
         this.containsPersonalData = containsPersonalData;
     }
 
+    // Section 3: Device Status Rules
+    public void changeStatus(DeviceStatus newStatus) {
+        this.status = newStatus;
+    }
+
     public Long getOwnerId() {
         return ownerId;
     }

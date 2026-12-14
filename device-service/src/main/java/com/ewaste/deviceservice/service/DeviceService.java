@@ -2,6 +2,7 @@ package com.ewaste.deviceservice.service;
 
 import com.ewaste.deviceservice.dto.DeviceRequest;
 import com.ewaste.deviceservice.dto.DeviceResponse;
+import com.ewaste.deviceservice.model.DeviceStatus;
 import com.ewaste.deviceservice.model.DeviceType;
 
 import java.util.List;
@@ -18,4 +19,7 @@ public interface DeviceService {
     DeviceResponse updateDevice(Long id, DeviceRequest request);
 
     void deleteDevice(Long id);
+
+    // Section 3: Device Status Rules
+    DeviceResponse changeStatus(Long id, DeviceStatus newStatus);
 }

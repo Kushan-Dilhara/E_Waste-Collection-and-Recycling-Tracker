@@ -2,8 +2,10 @@ package com.ewaste.deviceservice.service;
 
 import com.ewaste.deviceservice.dto.DeviceRequest;
 import com.ewaste.deviceservice.dto.DeviceResponse;
+import com.ewaste.deviceservice.exception.BusinessRuleException;
 import com.ewaste.deviceservice.exception.ResourceNotFoundException;
 import com.ewaste.deviceservice.model.Device;
+import com.ewaste.deviceservice.model.DeviceStatus;
 import com.ewaste.deviceservice.model.DeviceType;
 import com.ewaste.deviceservice.repository.DeviceRepository;
 import org.springframework.stereotype.Service;
@@ -78,7 +80,27 @@ public class DeviceServiceImpl implements DeviceService {
     @Override
     public void deleteDevice(Long id) {
         Device device = findDeviceOrThrow(id);
+
+        // Section 3: Device Status Rules
+        if (device.getStatus() != DeviceStatus.REGISTERED) {
+            throw new BusinessRuleException("Device " + id + " is " + device.getStatus()
+                    + " and can only be deleted while it is REGISTERED");
+        }
         deviceRepository.delete(device);
+    }
+
+    // Section 3: Device Status Rules
+    @Override
+    public DeviceResponse changeStatus(Long id, DeviceStatus newStatus) {
+        Device device = findDeviceOrThrow(id);
+
+        if (!device.getStatus().canMoveTo(newStatus)) {
+            throw new BusinessRuleException("Device " + id + " cannot move from " + device.getStatus()
+                    + " to " + newStatus + ". The order is REGISTERED, COLLECTED, RECYCLED");
+        }
+
+        device.changeStatus(newStatus);
+        return DeviceResponse.from(deviceRepository.saveAndFlush(device));
     }
 
     private Device findDeviceOrThrow(Long id) {

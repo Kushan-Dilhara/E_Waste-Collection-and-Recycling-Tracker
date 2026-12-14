@@ -22,7 +22,6 @@
     </properties>
 
     <dependencies>
-        <!-- Eureka service registry: every service registers here -->
         <dependency>
             <groupId>org.springframework.cloud</groupId>
             <artifactId>spring-cloud-starter-netflix-eureka-server</artifactId>

@@ -6,14 +6,12 @@ spring:
     name: api-gateway
   cloud:
     gateway:
-      # Allow a browser front end (if you build one) to call the gateway
       globalcors:
         cors-configurations:
           '[/**]':
             allowedOrigins: "*"
             allowedMethods: "*"
             allowedHeaders: "*"
-      # "lb://name" = look the service up in Eureka by its spring.application.name
       routes:
         - id: user-service
           uri: lb://user-service

@@ -7,15 +7,6 @@ import jakarta.persistence.EnumType;
 import jakarta.persistence.Enumerated;
 import jakarta.persistence.Table;
 
-/**
- * A person or organisation that recycles devices.
- *
- * OOP:
- *  - INHERITANCE: extends BaseEntity, so it automatically has id, createdAt, updatedAt.
- *  - ENCAPSULATION: all fields are private; there are no public setters.
- *    The only way to change a user is updateDetails(), which keeps the data consistent
- *    (e.g. the email is always stored in lower case).
- */
 @Entity
 @Table(name = "users")
 public class User extends BaseEntity {
@@ -35,26 +26,50 @@ public class User extends BaseEntity {
     @Column(nullable = false, length = 60)
     private String city;
 
+    // Section 2: District Validation
+    @Column(nullable = false, length = 30)
+    private String district;
+
     @Enumerated(EnumType.STRING)
     @Column(nullable = false, length = 20)
     private UserType userType;
 
-    /** Required by JPA. Not for use in our own code. */
+    // Section 1: User Status
+    @Enumerated(EnumType.STRING)
+    @Column(nullable = false, length = 10)
+    private UserStatus status;
+
     protected User() {
     }
 
-    public User(String fullName, String email, String phone, String address, String city, UserType userType) {
-        updateDetails(fullName, email, phone, address, city, userType);
+    public User(String fullName, String email, String phone, String address,
+                String city, String district, UserType userType) {
+        updateDetails(fullName, email, phone, address, city, district, userType);
+        this.status = UserStatus.ACTIVE;
     }
 
-    /** The single place where a user's details are changed. */
-    public void updateDetails(String fullName, String email, String phone, String address, String city, UserType userType) {
+    public void updateDetails(String fullName, String email, String phone, String address,
+                              String city, String district, UserType userType) {
         this.fullName = fullName.trim();
         this.email = email.trim().toLowerCase();
         this.phone = phone.trim();
         this.address = address.trim();
         this.city = city.trim();
+        this.district = district;
         this.userType = userType;
+    }
+
+    // Section 1: User Status
+    public void deactivate() {
+        this.status = UserStatus.INACTIVE;
+    }
+
+    public void activate() {
+        this.status = UserStatus.ACTIVE;
+    }
+
+    public boolean isActive() {
+        return status == UserStatus.ACTIVE;
     }
 
     public String getFullName() {
@@ -77,7 +92,17 @@ public class User extends BaseEntity {
         return city;
     }
 
+    // Section 2: District Validation
+    public String getDistrict() {
+        return district;
+    }
+
     public UserType getUserType() {
         return userType;
+    }
+
+    // Section 1: User Status
+    public UserStatus getStatus() {
+        return status;
     }
 }

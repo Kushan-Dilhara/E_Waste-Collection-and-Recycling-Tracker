@@ -217,6 +217,68 @@
               ]
             }
           }
+        },
+        {
+          "name": "10. Register - invalid data (400)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/devices",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "devices"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"ownerId\": -1,\n  \"deviceType\": \"LAPTOP\",\n  \"brand\": \"\",\n  \"model\": \"X1\",\n  \"weightKg\": 0,\n  \"condition\": \"WORKING\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "11. Register - wrong device type (400)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/devices",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "devices"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"ownerId\": 1,\n  \"deviceType\": \"FRIDGE\",\n  \"brand\": \"Dell\",\n  \"model\": \"Inspiron 15\",\n  \"weightKg\": 2.2,\n  \"condition\": \"DAMAGED\",\n  \"containsPersonalData\": true\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
         }
       ]
     }

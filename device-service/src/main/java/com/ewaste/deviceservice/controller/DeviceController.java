@@ -6,6 +6,7 @@ import com.ewaste.deviceservice.model.DeviceType;
 import com.ewaste.deviceservice.service.DeviceService;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
+import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.DeleteMapping;
@@ -34,7 +35,7 @@ public class DeviceController {
 
     @PostMapping
     @Operation(summary = "Register a new device")
-    public ResponseEntity<DeviceResponse> createDevice(@RequestBody DeviceRequest request) {
+    public ResponseEntity<DeviceResponse> createDevice(@Valid @RequestBody DeviceRequest request) {
         DeviceResponse created = deviceService.createDevice(request);
         return ResponseEntity.status(HttpStatus.CREATED).body(created);
     }
@@ -55,7 +56,7 @@ public class DeviceController {
 
     @PutMapping("/{id}")
     @Operation(summary = "Update a device")
-    public DeviceResponse updateDevice(@PathVariable("id") Long id, @RequestBody DeviceRequest request) {
+    public DeviceResponse updateDevice(@PathVariable("id") Long id, @Valid @RequestBody DeviceRequest request) {
         return deviceService.updateDevice(id, request);
     }
 

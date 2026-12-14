@@ -18,6 +18,7 @@ public record RecyclerResponse(
         List<DeviceType> acceptedTypes,
         double dailyCapacityKg,
         double currentLoadKg,
+        double remainingCapacityKg,
         LocalDateTime createdAt,
         LocalDateTime updatedAt
 ) {
@@ -33,6 +34,7 @@ public record RecyclerResponse(
                 recycler.getAcceptedTypes().stream().sorted().toList(),
                 recycler.getDailyCapacityKg(),
                 recycler.getCurrentLoadKg(),
+                recycler.getRemainingCapacityKg(),
                 recycler.getCreatedAt(),
                 recycler.getUpdatedAt());
     }

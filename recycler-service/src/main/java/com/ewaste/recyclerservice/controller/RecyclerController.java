@@ -61,6 +61,14 @@ public class RecyclerController {
         return recyclerService.updateRecycler(id, request);
     }
 
+    // Section 3: Capacity Control
+    @PutMapping("/{id}/load")
+    @Operation(summary = "Add load (kg) to a recycler, within its daily capacity")
+    public RecyclerResponse addLoad(@PathVariable("id") Long id,
+                                    @RequestParam(name = "weightKg") double weightKg) {
+        return recyclerService.addLoad(id, weightKg);
+    }
+
     @DeleteMapping("/{id}")
     @Operation(summary = "Delete a recycler")
     public ResponseEntity<Void> deleteRecycler(@PathVariable("id") Long id) {

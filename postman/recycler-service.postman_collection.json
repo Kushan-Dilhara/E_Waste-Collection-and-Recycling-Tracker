@@ -310,6 +310,81 @@
               }
             }
           }
+        },
+        {
+          "name": "13. Add 40 kg load (200)",
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/recyclers/1/load?weightKg=40",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "recyclers",
+                "1",
+                "load"
+              ],
+              "query": [
+                {
+                  "key": "weightKg",
+                  "value": "40"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "14. Add 70 kg - over capacity (400)",
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/recyclers/1/load?weightKg=70",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "recyclers",
+                "1",
+                "load"
+              ],
+              "query": [
+                {
+                  "key": "weightKg",
+                  "value": "70"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "15. Add -5 kg - invalid weight (400)",
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/recyclers/1/load?weightKg=-5",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "recyclers",
+                "1",
+                "load"
+              ],
+              "query": [
+                {
+                  "key": "weightKg",
+                  "value": "-5"
+                }
+              ]
+            }
+          }
         }
       ]
     }

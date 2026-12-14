@@ -18,4 +18,7 @@ public interface RecyclerService {
     RecyclerResponse updateRecycler(Long id, RecyclerRequest request);
 
     void deleteRecycler(Long id);
+
+    // Section 3: Capacity Control
+    RecyclerResponse addLoad(Long id, double weightKg);
 }

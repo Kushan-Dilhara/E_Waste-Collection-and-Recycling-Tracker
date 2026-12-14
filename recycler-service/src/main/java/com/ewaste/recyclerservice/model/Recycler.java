@@ -68,6 +68,15 @@ public class Recycler extends BaseEntity {
         this.dailyCapacityKg = dailyCapacityKg;
     }
 
+    // Section 3: Capacity Control
+    public double getRemainingCapacityKg() {
+        return dailyCapacityKg - currentLoadKg;
+    }
+
+    public void addLoad(double weightKg) {
+        this.currentLoadKg += weightKg;
+    }
+
     public String getName() {
         return name;
     }

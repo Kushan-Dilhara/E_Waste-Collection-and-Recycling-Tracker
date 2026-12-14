@@ -2,6 +2,7 @@ package com.ewaste.recyclerservice.service;
 
 import com.ewaste.recyclerservice.dto.RecyclerRequest;
 import com.ewaste.recyclerservice.dto.RecyclerResponse;
+import com.ewaste.recyclerservice.exception.BusinessRuleException;
 import com.ewaste.recyclerservice.exception.DuplicateResourceException;
 import com.ewaste.recyclerservice.exception.ResourceNotFoundException;
 import com.ewaste.recyclerservice.model.DeviceType;
@@ -95,6 +96,25 @@ public class RecyclerServiceImpl implements RecyclerService {
     public void deleteRecycler(Long id) {
         Recycler recycler = findRecyclerOrThrow(id);
         recyclerRepository.delete(recycler);
+    }
+
+    // Section 3: Capacity Control
+    @Override
+    public RecyclerResponse addLoad(Long id, double weightKg) {
+        if (weightKg <= 0) {
+            throw new BusinessRuleException("Weight must be greater than 0 kg");
+        }
+
+        Recycler recycler = findRecyclerOrThrow(id);
+
+        if (weightKg > recycler.getRemainingCapacityKg()) {
+            throw new BusinessRuleException("Recycler " + id + " cannot take " + weightKg + " kg. Only "
+                    + recycler.getRemainingCapacityKg() + " kg of its " + recycler.getDailyCapacityKg()
+                    + " kg daily capacity is left");
+        }
+
+        recycler.addLoad(weightKg);
+        return RecyclerResponse.from(recyclerRepository.saveAndFlush(recycler));
     }
 
     private Recycler findRecyclerOrThrow(Long id) {

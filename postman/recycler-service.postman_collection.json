@@ -248,6 +248,68 @@
               ]
             }
           }
+        },
+        {
+          "name": "11. Register - invalid data (400)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/recyclers",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "recyclers"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"\",\n  \"licenceNumber\": \"12345\",\n  \"licenceExpiryDate\": \"2020-01-01\",\n  \"city\": \"Galle\",\n  \"address\": \"1 Fort Road\",\n  \"acceptedTypes\": [],\n  \"dailyCapacityKg\": 0\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "12. Register - wrong device type (400)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/recyclers",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "recyclers"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Hill Country E-Waste\",\n  \"licenceNumber\": \"CEA-2026-003\",\n  \"licenceExpiryDate\": \"2029-12-31\",\n  \"city\": \"Kandy\",\n  \"address\": \"21 Katugastota Road, Kandy\",\n  \"acceptedTypes\": [\n    \"FRIDGE\"\n  ],\n  \"dailyCapacityKg\": 250\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
         }
       ]
     }

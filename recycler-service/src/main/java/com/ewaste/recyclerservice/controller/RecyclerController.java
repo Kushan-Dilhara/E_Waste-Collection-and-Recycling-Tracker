@@ -6,6 +6,7 @@ import com.ewaste.recyclerservice.model.DeviceType;
 import com.ewaste.recyclerservice.service.RecyclerService;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
+import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.DeleteMapping;
@@ -34,7 +35,7 @@ public class RecyclerController {
 
     @PostMapping
     @Operation(summary = "Register a new recycler")
-    public ResponseEntity<RecyclerResponse> createRecycler(@RequestBody RecyclerRequest request) {
+    public ResponseEntity<RecyclerResponse> createRecycler(@Valid @RequestBody RecyclerRequest request) {
         RecyclerResponse created = recyclerService.createRecycler(request);
         return ResponseEntity.status(HttpStatus.CREATED).body(created);
     }
@@ -56,7 +57,7 @@ public class RecyclerController {
     @PutMapping("/{id}")
     @Operation(summary = "Update a recycler")
     public RecyclerResponse updateRecycler(@PathVariable("id") Long id,
-                                           @RequestBody RecyclerRequest request) {
+                                           @Valid @RequestBody RecyclerRequest request) {
         return recyclerService.updateRecycler(id, request);
     }
 

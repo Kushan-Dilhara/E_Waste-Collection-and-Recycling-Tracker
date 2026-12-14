@@ -13,6 +13,8 @@ public record UserResponse(
         String phone,
         String address,
         String city,
+        // Section 2: District Validation
+        String district,
         UserType userType,
         // Section 1: User Status
         UserStatus status,
@@ -28,6 +30,7 @@ public record UserResponse(
                 user.getPhone(),
                 user.getAddress(),
                 user.getCity(),
+                user.getDistrict(),
                 user.getUserType(),
                 user.getStatus(),
                 user.getCreatedAt(),

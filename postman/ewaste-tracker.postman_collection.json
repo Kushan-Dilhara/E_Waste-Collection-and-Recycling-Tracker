@@ -35,7 +35,7 @@
             },
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"fullName\": \"Kushan Soysa\",\n  \"email\": \"kushan@example.com\",\n  \"phone\": \"0771234567\",\n  \"address\": \"12 Temple Road\",\n  \"city\": \"Colombo\",\n  \"userType\": \"HOUSEHOLD\"\n}",
+              "raw": "{\n  \"fullName\": \"Kushan Soysa\",\n  \"email\": \"kushan@example.com\",\n  \"phone\": \"0771234567\",\n  \"address\": \"12 Temple Road\",\n  \"city\": \"Colombo\",\n  \"district\": \"Colombo\",\n  \"userType\": \"HOUSEHOLD\"\n}",
               "options": {
                 "raw": {
                   "language": "json"
@@ -66,7 +66,7 @@
             },
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"fullName\": \"Royal College\",\n  \"email\": \"eco-club@royal.lk\",\n  \"phone\": \"0112345678\",\n  \"address\": \"Rajakeeya Mawatha\",\n  \"city\": \"Colombo\",\n  \"userType\": \"SCHOOL\"\n}",
+              "raw": "{\n  \"fullName\": \"Royal College\",\n  \"email\": \"eco-club@royal.lk\",\n  \"phone\": \"0112345678\",\n  \"address\": \"Rajakeeya Mawatha\",\n  \"city\": \"Colombo\",\n  \"district\": \"Colombo\",\n  \"userType\": \"SCHOOL\"\n}",
               "options": {
                 "raw": {
                   "language": "json"
@@ -97,7 +97,7 @@
             },
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"fullName\": \"\",\n  \"email\": \"not-an-email\",\n  \"phone\": \"123\",\n  \"address\": \"\",\n  \"city\": \"Kandy\",\n  \"userType\": \"HOUSEHOLD\"\n}",
+              "raw": "{\n  \"fullName\": \"\",\n  \"email\": \"not-an-email\",\n  \"phone\": \"123\",\n  \"address\": \"\",\n  \"city\": \"Kandy\",\n  \"district\": \"Kandy\",\n  \"userType\": \"HOUSEHOLD\"\n}",
               "options": {
                 "raw": {
                   "language": "json"
@@ -128,7 +128,7 @@
             },
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"fullName\": \"Kushan Soysa\",\n  \"email\": \"kushan@example.com\",\n  \"phone\": \"0771234567\",\n  \"address\": \"12 Temple Road\",\n  \"city\": \"Colombo\",\n  \"userType\": \"HOUSEHOLD\"\n}",
+              "raw": "{\n  \"fullName\": \"Kushan Soysa\",\n  \"email\": \"kushan@example.com\",\n  \"phone\": \"0771234567\",\n  \"address\": \"12 Temple Road\",\n  \"city\": \"Colombo\",\n  \"district\": \"Colombo\",\n  \"userType\": \"HOUSEHOLD\"\n}",
               "options": {
                 "raw": {
                   "language": "json"
@@ -240,7 +240,7 @@
             },
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"fullName\": \"Kushan Soysa\",\n  \"email\": \"kushan@example.com\",\n  \"phone\": \"0771234567\",\n  \"address\": \"45 Galle Road\",\n  \"city\": \"Dehiwala\",\n  \"userType\": \"HOUSEHOLD\"\n}",
+              "raw": "{\n  \"fullName\": \"Kushan Soysa\",\n  \"email\": \"kushan@example.com\",\n  \"phone\": \"0771234567\",\n  \"address\": \"45 Galle Road\",\n  \"city\": \"Dehiwala\",\n  \"district\": \"Colombo\",\n  \"userType\": \"HOUSEHOLD\"\n}",
               "options": {
                 "raw": {
                   "language": "json"
@@ -321,6 +321,68 @@
                 "1",
                 "activate"
               ]
+            }
+          }
+        },
+        {
+          "name": "14. Create user - lower-case district (201)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/users",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "users"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"fullName\": \"Nimal Perera\",\n  \"email\": \"nimal@example.com\",\n  \"phone\": \"0712345678\",\n  \"address\": \"5 Peradeniya Road\",\n  \"city\": \"Kandy\",\n  \"district\": \"kandy\",\n  \"userType\": \"BUSINESS\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "15. Create user - invalid district (400)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/users",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "users"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"fullName\": \"Nimal Perera\",\n  \"email\": \"paris@example.com\",\n  \"phone\": \"0712345678\",\n  \"address\": \"5 Peradeniya Road\",\n  \"city\": \"Kandy\",\n  \"district\": \"Paris\",\n  \"userType\": \"BUSINESS\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
             }
           }
         }

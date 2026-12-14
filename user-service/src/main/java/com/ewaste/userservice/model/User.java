@@ -26,6 +26,10 @@ public class User extends BaseEntity {
     @Column(nullable = false, length = 60)
     private String city;
 
+    // Section 2: District Validation
+    @Column(nullable = false, length = 30)
+    private String district;
+
     @Enumerated(EnumType.STRING)
     @Column(nullable = false, length = 20)
     private UserType userType;
@@ -39,18 +43,19 @@ public class User extends BaseEntity {
     }
 
     public User(String fullName, String email, String phone, String address,
-                String city, UserType userType) {
-        updateDetails(fullName, email, phone, address, city, userType);
+                String city, String district, UserType userType) {
+        updateDetails(fullName, email, phone, address, city, district, userType);
         this.status = UserStatus.ACTIVE;
     }
 
     public void updateDetails(String fullName, String email, String phone, String address,
-                              String city, UserType userType) {
+                              String city, String district, UserType userType) {
         this.fullName = fullName.trim();
         this.email = email.trim().toLowerCase();
         this.phone = phone.trim();
         this.address = address.trim();
         this.city = city.trim();
+        this.district = district;
         this.userType = userType;
     }
 
@@ -85,6 +90,11 @@ public class User extends BaseEntity {
 
     public String getCity() {
         return city;
+    }
+
+    // Section 2: District Validation
+    public String getDistrict() {
+        return district;
     }
 
     public UserType getUserType() {

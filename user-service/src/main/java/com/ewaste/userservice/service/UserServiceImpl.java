@@ -8,6 +8,7 @@ import com.ewaste.userservice.exception.ResourceNotFoundException;
 import com.ewaste.userservice.model.User;
 import com.ewaste.userservice.model.UserType;
 import com.ewaste.userservice.repository.UserRepository;
+import com.ewaste.userservice.validation.SriLankaDistricts;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -36,6 +37,7 @@ public class UserServiceImpl implements UserService {
                 request.phone(),
                 request.address(),
                 request.city(),
+                officialDistrict(request.district()),
                 request.userType());
 
         return UserResponse.from(userRepository.save(user));
@@ -81,6 +83,7 @@ public class UserServiceImpl implements UserService {
                 request.phone(),
                 request.address(),
                 request.city(),
+                officialDistrict(request.district()),
                 request.userType());
 
         return UserResponse.from(userRepository.saveAndFlush(user));
@@ -120,5 +123,11 @@ public class UserServiceImpl implements UserService {
 
     private String normaliseEmail(String email) {
         return email.trim().toLowerCase();
+    }
+
+    // Section 2: District Validation
+    private String officialDistrict(String district) {
+        return SriLankaDistricts.findOfficialName(district)
+                .orElseThrow(() -> new BusinessRuleException("Unknown district: " + district));
     }
 }

@@ -30,20 +30,41 @@ public class User extends BaseEntity {
     @Column(nullable = false, length = 20)
     private UserType userType;
 
+    // Section 1: User Status
+    @Enumerated(EnumType.STRING)
+    @Column(nullable = false, length = 10)
+    private UserStatus status;
+
     protected User() {
     }
 
-    public User(String fullName, String email, String phone, String address, String city, UserType userType) {
+    public User(String fullName, String email, String phone, String address,
+                String city, UserType userType) {
         updateDetails(fullName, email, phone, address, city, userType);
+        this.status = UserStatus.ACTIVE;
     }
 
-    public void updateDetails(String fullName, String email, String phone, String address, String city, UserType userType) {
+    public void updateDetails(String fullName, String email, String phone, String address,
+                              String city, UserType userType) {
         this.fullName = fullName.trim();
         this.email = email.trim().toLowerCase();
         this.phone = phone.trim();
         this.address = address.trim();
         this.city = city.trim();
         this.userType = userType;
+    }
+
+    // Section 1: User Status
+    public void deactivate() {
+        this.status = UserStatus.INACTIVE;
+    }
+
+    public void activate() {
+        this.status = UserStatus.ACTIVE;
+    }
+
+    public boolean isActive() {
+        return status == UserStatus.ACTIVE;
     }
 
     public String getFullName() {
@@ -68,5 +89,10 @@ public class User extends BaseEntity {
 
     public UserType getUserType() {
         return userType;
+    }
+
+    // Section 1: User Status
+    public UserStatus getStatus() {
+        return status;
     }
 }

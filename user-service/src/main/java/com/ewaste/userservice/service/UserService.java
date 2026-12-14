@@ -17,4 +17,9 @@ public interface UserService {
     UserResponse updateUser(Long id, UserRequest request);
 
     void deleteUser(Long id);
+
+    // Section 1: User Status
+    UserResponse deactivateUser(Long id);
+
+    UserResponse activateUser(Long id);
 }

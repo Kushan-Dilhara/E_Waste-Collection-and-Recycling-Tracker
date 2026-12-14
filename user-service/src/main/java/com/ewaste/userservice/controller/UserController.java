@@ -11,6 +11,7 @@ import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PatchMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.PutMapping;
@@ -57,6 +58,19 @@ public class UserController {
     @Operation(summary = "Update a user")
     public UserResponse updateUser(@PathVariable("id") Long id, @Valid @RequestBody UserRequest request) {
         return userService.updateUser(id, request);
+    }
+
+    // Section 1: User Status
+    @PatchMapping("/{id}/deactivate")
+    @Operation(summary = "Deactivate a user")
+    public UserResponse deactivateUser(@PathVariable("id") Long id) {
+        return userService.deactivateUser(id);
+    }
+
+    @PatchMapping("/{id}/activate")
+    @Operation(summary = "Activate a deactivated user")
+    public UserResponse activateUser(@PathVariable("id") Long id) {
+        return userService.activateUser(id);
     }
 
     @DeleteMapping("/{id}")

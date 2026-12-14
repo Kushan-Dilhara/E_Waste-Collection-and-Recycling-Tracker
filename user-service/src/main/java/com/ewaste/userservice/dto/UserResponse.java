@@ -1,6 +1,7 @@
 package com.ewaste.userservice.dto;
 
 import com.ewaste.userservice.model.User;
+import com.ewaste.userservice.model.UserStatus;
 import com.ewaste.userservice.model.UserType;
 
 import java.time.LocalDateTime;
@@ -13,6 +14,8 @@ public record UserResponse(
         String address,
         String city,
         UserType userType,
+        // Section 1: User Status
+        UserStatus status,
         LocalDateTime createdAt,
         LocalDateTime updatedAt
 ) {
@@ -26,6 +29,7 @@ public record UserResponse(
                 user.getAddress(),
                 user.getCity(),
                 user.getUserType(),
+                user.getStatus(),
                 user.getCreatedAt(),
                 user.getUpdatedAt());
     }

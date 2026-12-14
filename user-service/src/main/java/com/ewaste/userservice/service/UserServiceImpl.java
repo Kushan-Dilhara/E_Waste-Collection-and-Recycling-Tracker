@@ -2,6 +2,7 @@ package com.ewaste.userservice.service;
 
 import com.ewaste.userservice.dto.UserRequest;
 import com.ewaste.userservice.dto.UserResponse;
+import com.ewaste.userservice.exception.BusinessRuleException;
 import com.ewaste.userservice.exception.DuplicateResourceException;
 import com.ewaste.userservice.exception.ResourceNotFoundException;
 import com.ewaste.userservice.model.User;
@@ -89,6 +90,27 @@ public class UserServiceImpl implements UserService {
     public void deleteUser(Long id) {
         User user = findUserOrThrow(id);
         userRepository.delete(user);
+    }
+
+    // Section 1: User Status
+    @Override
+    public UserResponse deactivateUser(Long id) {
+        User user = findUserOrThrow(id);
+        if (!user.isActive()) {
+            throw new BusinessRuleException("User " + id + " is already inactive");
+        }
+        user.deactivate();
+        return UserResponse.from(userRepository.saveAndFlush(user));
+    }
+
+    @Override
+    public UserResponse activateUser(Long id) {
+        User user = findUserOrThrow(id);
+        if (user.isActive()) {
+            throw new BusinessRuleException("User " + id + " is already active");
+        }
+        user.activate();
+        return UserResponse.from(userRepository.saveAndFlush(user));
     }
 
     private User findUserOrThrow(Long id) {

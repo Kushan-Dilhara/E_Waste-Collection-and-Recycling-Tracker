@@ -256,6 +256,99 @@
               }
             }
           }
+        },
+        {
+          "name": "11. Same slot - booking 2 of 3 (201)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/collections",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "collections"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"userId\": 3,\n  \"deviceIds\": [\n    5\n  ],\n  \"pickupDate\": \"2027-06-15\",\n  \"timeSlot\": \"MORNING\",\n  \"city\": \"Colombo\",\n  \"address\": \"8 Galle Road, Colombo 04\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "12. Same slot - booking 3 of 3 (201)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/collections",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "collections"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"userId\": 4,\n  \"deviceIds\": [\n    6\n  ],\n  \"pickupDate\": \"2027-06-15\",\n  \"timeSlot\": \"MORNING\",\n  \"city\": \"Colombo\",\n  \"address\": \"22 Duplication Road, Colombo 05\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "13. Same slot - slot full (400)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/collections",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "collections"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"userId\": 5,\n  \"deviceIds\": [\n    7\n  ],\n  \"pickupDate\": \"2027-06-15\",\n  \"timeSlot\": \"MORNING\",\n  \"city\": \"Colombo\",\n  \"address\": \"3 Park Street, Colombo 02\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
         }
       ]
     }

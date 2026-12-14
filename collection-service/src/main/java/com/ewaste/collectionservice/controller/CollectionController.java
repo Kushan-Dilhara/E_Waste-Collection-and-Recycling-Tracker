@@ -5,6 +5,7 @@ import com.ewaste.collectionservice.dto.CollectionResponse;
 import com.ewaste.collectionservice.service.CollectionService;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
+import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.DeleteMapping;
@@ -33,7 +34,7 @@ public class CollectionController {
 
     @PostMapping
     @Operation(summary = "Book a pickup")
-    public ResponseEntity<CollectionResponse> createBooking(@RequestBody CollectionRequest request) {
+    public ResponseEntity<CollectionResponse> createBooking(@Valid @RequestBody CollectionRequest request) {
         CollectionResponse created = collectionService.createBooking(request);
         return ResponseEntity.status(HttpStatus.CREATED).body(created);
     }
@@ -54,7 +55,7 @@ public class CollectionController {
     @PutMapping("/{id}")
     @Operation(summary = "Update a booking")
     public CollectionResponse updateBooking(@PathVariable("id") Long id,
-                                            @RequestBody CollectionRequest request) {
+                                            @Valid @RequestBody CollectionRequest request) {
         return collectionService.updateBooking(id, request);
     }
 

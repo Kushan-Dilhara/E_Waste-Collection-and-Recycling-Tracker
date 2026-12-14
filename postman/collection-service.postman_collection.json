@@ -194,6 +194,68 @@
               ]
             }
           }
+        },
+        {
+          "name": "9. Book - past date and no devices (400)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/collections",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "collections"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"userId\": 1,\n  \"deviceIds\": [],\n  \"pickupDate\": \"2020-01-01\",\n  \"timeSlot\": \"MORNING\",\n  \"city\": \"\",\n  \"address\": \"12 Temple Road\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "10. Book - wrong time slot (400)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/collections",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "collections"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"userId\": 1,\n  \"deviceIds\": [\n    1,\n    2\n  ],\n  \"pickupDate\": \"2027-06-15\",\n  \"timeSlot\": \"NIGHT\",\n  \"city\": \"Colombo\",\n  \"address\": \"12 Temple Road, Colombo 03\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
         }
       ]
     }

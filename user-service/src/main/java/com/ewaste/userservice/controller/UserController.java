@@ -2,6 +2,7 @@ package com.ewaste.userservice.controller;
 
 import com.ewaste.userservice.dto.UserRequest;
 import com.ewaste.userservice.dto.UserResponse;
+import com.ewaste.userservice.dto.UserStatsResponse;
 import com.ewaste.userservice.model.UserType;
 import com.ewaste.userservice.service.UserService;
 import io.swagger.v3.oas.annotations.Operation;
@@ -52,6 +53,13 @@ public class UserController {
             @RequestParam(name = "type", required = false) UserType type,
             @RequestParam(name = "city", required = false) String city) {
         return userService.getUsers(type, city);
+    }
+
+    // Section 3: User Statistics
+    @GetMapping("/stats")
+    @Operation(summary = "Count users by status, type and district")
+    public UserStatsResponse getStats() {
+        return userService.getStats();
     }
 
     @PutMapping("/{id}")

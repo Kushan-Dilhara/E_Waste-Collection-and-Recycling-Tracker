@@ -385,6 +385,24 @@
               }
             }
           }
+        },
+        {
+          "name": "16. User statistics",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/users/stats",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "users",
+                "stats"
+              ]
+            }
+          }
         }
       ]
     }

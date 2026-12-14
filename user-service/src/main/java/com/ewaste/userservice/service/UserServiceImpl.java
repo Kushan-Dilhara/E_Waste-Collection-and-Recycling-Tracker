@@ -2,17 +2,22 @@ package com.ewaste.userservice.service;
 
 import com.ewaste.userservice.dto.UserRequest;
 import com.ewaste.userservice.dto.UserResponse;
+import com.ewaste.userservice.dto.UserStatsResponse;
 import com.ewaste.userservice.exception.BusinessRuleException;
 import com.ewaste.userservice.exception.DuplicateResourceException;
 import com.ewaste.userservice.exception.ResourceNotFoundException;
 import com.ewaste.userservice.model.User;
+import com.ewaste.userservice.model.UserStatus;
 import com.ewaste.userservice.model.UserType;
 import com.ewaste.userservice.repository.UserRepository;
 import com.ewaste.userservice.validation.SriLankaDistricts;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.util.EnumMap;
+import java.util.LinkedHashMap;
 import java.util.List;
+import java.util.Map;
 
 @Service
 @Transactional
@@ -114,6 +119,29 @@ public class UserServiceImpl implements UserService {
         }
         user.activate();
         return UserResponse.from(userRepository.saveAndFlush(user));
+    }
+
+    // Section 3: User Statistics
+    @Override
+    @Transactional(readOnly = true)
+    public UserStatsResponse getStats() {
+        Map<UserType, Long> byType = new EnumMap<>(UserType.class);
+        for (UserType type : UserType.values()) {
+            byType.put(type, userRepository.countByUserType(type));
+        }
+
+        Map<String, Long> byDistrict = new LinkedHashMap<>();
+        for (Object[] row : userRepository.countUsersByDistrict()) {
+            String district = row[0] == null ? "Unknown" : (String) row[0];
+            byDistrict.put(district, (Long) row[1]);
+        }
+
+        return new UserStatsResponse(
+                userRepository.count(),
+                userRepository.countByStatus(UserStatus.ACTIVE),
+                userRepository.countByStatus(UserStatus.INACTIVE),
+                byType,
+                byDistrict);
     }
 
     private User findUserOrThrow(Long id) {

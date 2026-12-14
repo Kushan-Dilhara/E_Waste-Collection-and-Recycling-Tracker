@@ -2,6 +2,7 @@ package com.ewaste.userservice.service;
 
 import com.ewaste.userservice.dto.UserRequest;
 import com.ewaste.userservice.dto.UserResponse;
+import com.ewaste.userservice.dto.UserStatsResponse;
 import com.ewaste.userservice.model.UserType;
 
 import java.util.List;
@@ -22,4 +23,7 @@ public interface UserService {
     UserResponse deactivateUser(Long id);
 
     UserResponse activateUser(Long id);
+
+    // Section 3: User Statistics
+    UserStatsResponse getStats();
 }

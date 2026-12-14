@@ -5,6 +5,7 @@ import com.ewaste.trackingservice.dto.CustodyEventResponse;
 import com.ewaste.trackingservice.service.TrackingService;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
+import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.DeleteMapping;
@@ -33,7 +34,7 @@ public class TrackingController {
 
     @PostMapping
     @Operation(summary = "Record a custody event for a device")
-    public ResponseEntity<CustodyEventResponse> recordEvent(@RequestBody CustodyEventRequest request) {
+    public ResponseEntity<CustodyEventResponse> recordEvent(@Valid @RequestBody CustodyEventRequest request) {
         CustodyEventResponse created = trackingService.recordEvent(request);
         return ResponseEntity.status(HttpStatus.CREATED).body(created);
     }
@@ -54,7 +55,7 @@ public class TrackingController {
     @PutMapping("/{id}")
     @Operation(summary = "Update who handled an event, where, and the note")
     public CustodyEventResponse updateEvent(@PathVariable("id") Long id,
-                                            @RequestBody CustodyEventRequest request) {
+                                            @Valid @RequestBody CustodyEventRequest request) {
         return trackingService.updateEvent(id, request);
     }
 

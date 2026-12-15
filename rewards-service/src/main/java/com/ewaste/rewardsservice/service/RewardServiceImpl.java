@@ -1,11 +1,15 @@
 package com.ewaste.rewardsservice.service;
 
+import com.ewaste.rewardsservice.client.DeviceClient;
+import com.ewaste.rewardsservice.client.DeviceDTO;
 import com.ewaste.rewardsservice.dto.RewardRequest;
 import com.ewaste.rewardsservice.dto.RewardResponse;
+import com.ewaste.rewardsservice.exception.BusinessRuleException;
 import com.ewaste.rewardsservice.exception.DuplicateResourceException;
 import com.ewaste.rewardsservice.exception.ResourceNotFoundException;
 import com.ewaste.rewardsservice.model.RewardClaim;
 import com.ewaste.rewardsservice.repository.RewardRepository;
+import feign.FeignException;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -18,12 +22,18 @@ public class RewardServiceImpl implements RewardService {
 
     private final RewardRepository rewardRepository;
 
-    public RewardServiceImpl(RewardRepository rewardRepository) {
+    // Section 4: Device Ownership Check
+    private final DeviceClient deviceClient;
+
+    public RewardServiceImpl(RewardRepository rewardRepository, DeviceClient deviceClient) {
         this.rewardRepository = rewardRepository;
+        this.deviceClient = deviceClient;
     }
 
     @Override
     public RewardResponse createReward(RewardRequest request) {
+        checkDeviceBelongsToUser(request.deviceId(), request.userId());
+
         // Section 3: One Reward Per Device
         if (rewardRepository.existsByDeviceId(request.deviceId())) {
             throw new DuplicateResourceException("Device " + request.deviceId() + " has already been rewarded");
@@ -57,6 +67,7 @@ public class RewardServiceImpl implements RewardService {
     @Override
     public RewardResponse updateReward(Long id, RewardRequest request) {
         RewardClaim claim = findClaimOrThrow(id);
+        checkDeviceBelongsToUser(request.deviceId(), request.userId());
 
         // Section 3: One Reward Per Device
         if (rewardRepository.existsByDeviceIdAndIdNot(request.deviceId(), id)) {
@@ -71,6 +82,20 @@ public class RewardServiceImpl implements RewardService {
     public void deleteReward(Long id) {
         RewardClaim claim = findClaimOrThrow(id);
         rewardRepository.delete(claim);
+    }
+
+    // Section 4: Device Ownership Check
+    private void checkDeviceBelongsToUser(Long deviceId, Long userId) {
+        DeviceDTO device;
+        try {
+            device = deviceClient.getDeviceById(deviceId);
+        } catch (FeignException.NotFound ex) {
+            throw new ResourceNotFoundException("Device", deviceId);
+        }
+
+        if (!device.ownerId().equals(userId)) {
+            throw new BusinessRuleException("Device " + deviceId + " does not belong to user " + userId);
+        }
     }
 
     private RewardClaim findClaimOrThrow(Long id) {

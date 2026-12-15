@@ -1,0 +1,458 @@
+{
+  "info": {
+    "name": "Recycler Service - Member 4",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Recycler Service",
+      "item": [
+        {
+          "name": "1. Register recycler (201)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/recyclers",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "recyclers"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"GreenCycle Lanka\",\n  \"licenceNumber\": \"CEA-2026-001\",\n  \"licenceExpiryDate\": \"2029-12-31\",\n  \"city\": \"Colombo\",\n  \"address\": \"88 Baseline Road, Colombo 09\",\n  \"acceptedTypes\": [\n    \"LAPTOP\",\n    \"MOBILE_PHONE\",\n    \"BATTERY\"\n  ],\n  \"dailyCapacityKg\": 100\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "2. Register second recycler (201)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/recyclers",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "recyclers"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Hill Country E-Waste\",\n  \"licenceNumber\": \"CEA-2026-002\",\n  \"licenceExpiryDate\": \"2029-12-31\",\n  \"city\": \"Kandy\",\n  \"address\": \"21 Katugastota Road, Kandy\",\n  \"acceptedTypes\": [\n    \"TELEVISION\",\n    \"DESKTOP\"\n  ],\n  \"dailyCapacityKg\": 250\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "3. Get recycler 1 (200)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/recyclers/1",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "recyclers",
+                "1"
+              ]
+            }
+          }
+        },
+        {
+          "name": "4. Get all recyclers (200)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/recyclers",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "recyclers"
+              ]
+            }
+          }
+        },
+        {
+          "name": "5. Filter - accepts BATTERY (200)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/recyclers?accepts=BATTERY",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "recyclers"
+              ],
+              "query": [
+                {
+                  "key": "accepts",
+                  "value": "BATTERY"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "6. Filter - city Kandy (200)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/recyclers?city=Kandy",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "recyclers"
+              ],
+              "query": [
+                {
+                  "key": "city",
+                  "value": "Kandy"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "7. Update recycler 1 (200)",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/recyclers/1",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "recyclers",
+                "1"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"GreenCycle Lanka\",\n  \"licenceNumber\": \"CEA-2026-001\",\n  \"licenceExpiryDate\": \"2029-12-31\",\n  \"city\": \"Colombo\",\n  \"address\": \"88 Baseline Road, Colombo 09\",\n  \"acceptedTypes\": [\n    \"LAPTOP\",\n    \"MOBILE_PHONE\",\n    \"TABLET\",\n    \"BATTERY\"\n  ],\n  \"dailyCapacityKg\": 100\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "8. Register - duplicate licence (409)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/recyclers",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "recyclers"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Copy Recycler\",\n  \"licenceNumber\": \"CEA-2026-001\",\n  \"licenceExpiryDate\": \"2029-12-31\",\n  \"city\": \"Kandy\",\n  \"address\": \"21 Katugastota Road, Kandy\",\n  \"acceptedTypes\": [\n    \"TELEVISION\",\n    \"DESKTOP\"\n  ],\n  \"dailyCapacityKg\": 250\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "9. Get recycler 999 (404)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/recyclers/999",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "recyclers",
+                "999"
+              ]
+            }
+          }
+        },
+        {
+          "name": "10. Delete recycler 2 (204)",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/recyclers/2",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "recyclers",
+                "2"
+              ]
+            }
+          }
+        },
+        {
+          "name": "11. Register - invalid data (400)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/recyclers",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "recyclers"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"\",\n  \"licenceNumber\": \"12345\",\n  \"licenceExpiryDate\": \"2020-01-01\",\n  \"city\": \"Galle\",\n  \"address\": \"1 Fort Road\",\n  \"acceptedTypes\": [],\n  \"dailyCapacityKg\": 0\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "12. Register - wrong device type (400)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/recyclers",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "recyclers"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Hill Country E-Waste\",\n  \"licenceNumber\": \"CEA-2026-003\",\n  \"licenceExpiryDate\": \"2029-12-31\",\n  \"city\": \"Kandy\",\n  \"address\": \"21 Katugastota Road, Kandy\",\n  \"acceptedTypes\": [\n    \"FRIDGE\"\n  ],\n  \"dailyCapacityKg\": 250\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "13. Add 40 kg load (200)",
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/recyclers/1/load?weightKg=40",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "recyclers",
+                "1",
+                "load"
+              ],
+              "query": [
+                {
+                  "key": "weightKg",
+                  "value": "40"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "14. Add 70 kg - over capacity (400)",
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/recyclers/1/load?weightKg=70",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "recyclers",
+                "1",
+                "load"
+              ],
+              "query": [
+                {
+                  "key": "weightKg",
+                  "value": "70"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "15. Add -5 kg - invalid weight (400)",
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/recyclers/1/load?weightKg=-5",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "recyclers",
+                "1",
+                "load"
+              ],
+              "query": [
+                {
+                  "key": "weightKg",
+                  "value": "-5"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "16. Accept device 1 into recycler 1 (200)",
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/recyclers/1/devices/1",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "recyclers",
+                "1",
+                "devices",
+                "1"
+              ]
+            }
+          }
+        },
+        {
+          "name": "17. Accept device 1 into recycler 2 - type not accepted (400)",
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/recyclers/2/devices/1",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "recyclers",
+                "2",
+                "devices",
+                "1"
+              ]
+            }
+          }
+        },
+        {
+          "name": "18. Accept device 999 - does not exist (404)",
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/recyclers/1/devices/999",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "recyclers",
+                "1",
+                "devices",
+                "999"
+              ]
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:8080"
+    }
+  ]
+}

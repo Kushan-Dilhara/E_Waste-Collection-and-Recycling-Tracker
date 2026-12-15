@@ -385,6 +385,66 @@
               ]
             }
           }
+        },
+        {
+          "name": "16. Accept device 1 into recycler 1 (200)",
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/recyclers/1/devices/1",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "recyclers",
+                "1",
+                "devices",
+                "1"
+              ]
+            }
+          }
+        },
+        {
+          "name": "17. Accept device 1 into recycler 2 - type not accepted (400)",
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/recyclers/2/devices/1",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "recyclers",
+                "2",
+                "devices",
+                "1"
+              ]
+            }
+          }
+        },
+        {
+          "name": "18. Accept device 999 - does not exist (404)",
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/recyclers/1/devices/999",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "recyclers",
+                "1",
+                "devices",
+                "999"
+              ]
+            }
+          }
         }
       ]
     }

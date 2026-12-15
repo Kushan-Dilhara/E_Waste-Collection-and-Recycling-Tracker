@@ -69,6 +69,14 @@ public class RecyclerController {
         return recyclerService.addLoad(id, weightKg);
     }
 
+    // Section 4: Device Acceptance
+    @PutMapping("/{id}/devices/{deviceId}")
+    @Operation(summary = "Accept a device from device-service, checking its type and the daily capacity")
+    public RecyclerResponse acceptDevice(@PathVariable("id") Long id,
+                                         @PathVariable("deviceId") Long deviceId) {
+        return recyclerService.acceptDevice(id, deviceId);
+    }
+
     @DeleteMapping("/{id}")
     @Operation(summary = "Delete a recycler")
     public ResponseEntity<Void> deleteRecycler(@PathVariable("id") Long id) {

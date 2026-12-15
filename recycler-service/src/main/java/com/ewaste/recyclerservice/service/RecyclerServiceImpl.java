@@ -1,5 +1,7 @@
 package com.ewaste.recyclerservice.service;
 
+import com.ewaste.recyclerservice.client.DeviceClient;
+import com.ewaste.recyclerservice.client.DeviceDTO;
 import com.ewaste.recyclerservice.dto.RecyclerRequest;
 import com.ewaste.recyclerservice.dto.RecyclerResponse;
 import com.ewaste.recyclerservice.exception.BusinessRuleException;
@@ -8,6 +10,7 @@ import com.ewaste.recyclerservice.exception.ResourceNotFoundException;
 import com.ewaste.recyclerservice.model.DeviceType;
 import com.ewaste.recyclerservice.model.Recycler;
 import com.ewaste.recyclerservice.repository.RecyclerRepository;
+import feign.FeignException;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -20,8 +23,12 @@ public class RecyclerServiceImpl implements RecyclerService {
 
     private final RecyclerRepository recyclerRepository;
 
-    public RecyclerServiceImpl(RecyclerRepository recyclerRepository) {
+    // Section 4: Device Acceptance
+    private final DeviceClient deviceClient;
+
+    public RecyclerServiceImpl(RecyclerRepository recyclerRepository, DeviceClient deviceClient) {
         this.recyclerRepository = recyclerRepository;
+        this.deviceClient = deviceClient;
     }
 
     @Override
@@ -115,6 +122,26 @@ public class RecyclerServiceImpl implements RecyclerService {
 
         recycler.addLoad(weightKg);
         return RecyclerResponse.from(recyclerRepository.saveAndFlush(recycler));
+    }
+
+    // Section 4: Device Acceptance
+    @Override
+    public RecyclerResponse acceptDevice(Long id, Long deviceId) {
+        Recycler recycler = findRecyclerOrThrow(id);
+
+        DeviceDTO device;
+        try {
+            device = deviceClient.getDeviceById(deviceId);
+        } catch (FeignException.NotFound ex) {
+            throw new ResourceNotFoundException("Device", deviceId);
+        }
+
+        if (!recycler.getAcceptedTypes().contains(device.deviceType())) {
+            throw new BusinessRuleException("Recycler " + id + " does not accept "
+                    + device.deviceType() + " devices");
+        }
+
+        return addLoad(id, device.weightKg());
     }
 
     private Recycler findRecyclerOrThrow(Long id) {

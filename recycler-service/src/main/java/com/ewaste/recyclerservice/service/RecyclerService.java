@@ -21,4 +21,7 @@ public interface RecyclerService {
 
     // Section 3: Capacity Control
     RecyclerResponse addLoad(Long id, double weightKg);
+
+    // Section 4: Device Acceptance
+    RecyclerResponse acceptDevice(Long id, Long deviceId);
 }

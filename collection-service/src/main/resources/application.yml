@@ -3,13 +3,18 @@ server:
 
 spring:
   application:
+    # This name is how Eureka, the gateway and Feign clients find this service
     name: collection-service
   datasource:
+    # Each microservice has its OWN database. It is created automatically on first run.
     url: jdbc:mysql://localhost:3306/ewaste_collections?createDatabaseIfNotExist=true&useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC
+    # Defaults to root / root. To use another password without editing this file,
+    # set the environment variable DB_PASSWORD in your IntelliJ run configuration.
     username: ${DB_USERNAME:root}
     password: ${DB_PASSWORD:root}
   jpa:
     hibernate:
+      # update = create/alter tables from your @Entity classes automatically
       ddl-auto: update
     show-sql: false
     open-in-view: false

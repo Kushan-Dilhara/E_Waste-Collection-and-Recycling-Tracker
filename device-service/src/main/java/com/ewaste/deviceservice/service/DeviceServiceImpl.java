@@ -1,5 +1,6 @@
 package com.ewaste.deviceservice.service;
 
+import com.ewaste.deviceservice.client.UserClient;
 import com.ewaste.deviceservice.dto.DeviceRequest;
 import com.ewaste.deviceservice.dto.DeviceResponse;
 import com.ewaste.deviceservice.exception.BusinessRuleException;
@@ -8,6 +9,7 @@ import com.ewaste.deviceservice.model.Device;
 import com.ewaste.deviceservice.model.DeviceStatus;
 import com.ewaste.deviceservice.model.DeviceType;
 import com.ewaste.deviceservice.repository.DeviceRepository;
+import feign.FeignException;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -20,12 +22,18 @@ public class DeviceServiceImpl implements DeviceService {
 
     private final DeviceRepository deviceRepository;
 
-    public DeviceServiceImpl(DeviceRepository deviceRepository) {
+    // Section 4: Owner Check
+    private final UserClient userClient;
+
+    public DeviceServiceImpl(DeviceRepository deviceRepository, UserClient userClient) {
         this.deviceRepository = deviceRepository;
+        this.userClient = userClient;
     }
 
     @Override
     public DeviceResponse createDevice(DeviceRequest request) {
+        checkOwnerExists(request.ownerId());
+
         Device device = new Device(
                 request.ownerId(),
                 request.deviceType(),
@@ -64,6 +72,7 @@ public class DeviceServiceImpl implements DeviceService {
     @Override
     public DeviceResponse updateDevice(Long id, DeviceRequest request) {
         Device device = findDeviceOrThrow(id);
+        checkOwnerExists(request.ownerId());
 
         device.updateDetails(
                 request.ownerId(),
@@ -101,6 +110,15 @@ public class DeviceServiceImpl implements DeviceService {
 
         device.changeStatus(newStatus);
         return DeviceResponse.from(deviceRepository.saveAndFlush(device));
+    }
+
+    // Section 4: Owner Check
+    private void checkOwnerExists(Long ownerId) {
+        try {
+            userClient.getUserById(ownerId);
+        } catch (FeignException.NotFound ex) {
+            throw new ResourceNotFoundException("User", ownerId);
+        }
     }
 
     private Device findDeviceOrThrow(Long id) {

@@ -372,6 +372,37 @@
               ]
             }
           }
+        },
+        {
+          "name": "16. Register - owner does not exist (404)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/devices",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "devices"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"ownerId\": 999,\n  \"deviceType\": \"LAPTOP\",\n  \"brand\": \"Dell\",\n  \"model\": \"Inspiron 15\",\n  \"weightKg\": 2.2,\n  \"condition\": \"DAMAGED\",\n  \"containsPersonalData\": true\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
         }
       ]
     }

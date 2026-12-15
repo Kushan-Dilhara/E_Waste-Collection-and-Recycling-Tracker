@@ -1,5 +1,6 @@
 package com.ewaste.trackingservice.service;
 
+import com.ewaste.trackingservice.client.DeviceClient;
 import com.ewaste.trackingservice.dto.CustodyEventRequest;
 import com.ewaste.trackingservice.dto.CustodyEventResponse;
 import com.ewaste.trackingservice.exception.BusinessRuleException;
@@ -7,6 +8,7 @@ import com.ewaste.trackingservice.exception.ResourceNotFoundException;
 import com.ewaste.trackingservice.model.CustodyEvent;
 import com.ewaste.trackingservice.model.CustodyStage;
 import com.ewaste.trackingservice.repository.CustodyEventRepository;
+import feign.FeignException;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -19,12 +21,17 @@ public class TrackingServiceImpl implements TrackingService {
 
     private final CustodyEventRepository eventRepository;
 
-    public TrackingServiceImpl(CustodyEventRepository eventRepository) {
+    // Section 4: Device Check
+    private final DeviceClient deviceClient;
+
+    public TrackingServiceImpl(CustodyEventRepository eventRepository, DeviceClient deviceClient) {
         this.eventRepository = eventRepository;
+        this.deviceClient = deviceClient;
     }
 
     @Override
     public CustodyEventResponse recordEvent(CustodyEventRequest request) {
+        checkDeviceExists(request.deviceId());
         checkStageOrder(request.deviceId(), request.stage());
 
         CustodyEvent event = new CustodyEvent(
@@ -83,6 +90,15 @@ public class TrackingServiceImpl implements TrackingService {
             String last = lastStage == null ? "no events yet" : "last stage " + lastStage;
             throw new BusinessRuleException("Device " + deviceId + " cannot move to " + newStage + " (" + last
                     + "). The order is COLLECTED_FROM_USER, IN_TRANSIT, AT_FACILITY, RECYCLED");
+        }
+    }
+
+    // Section 4: Device Check
+    private void checkDeviceExists(Long deviceId) {
+        try {
+            deviceClient.getDeviceById(deviceId);
+        } catch (FeignException.NotFound ex) {
+            throw new ResourceNotFoundException("Device", deviceId);
         }
     }
 

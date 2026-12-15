@@ -381,6 +381,37 @@
               }
             }
           }
+        },
+        {
+          "name": "15. Record - device does not exist (404)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/tracking",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "tracking"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"deviceId\": 999,\n  \"stage\": \"COLLECTED_FROM_USER\",\n  \"handledBy\": \"Driver Sunil Silva\",\n  \"location\": \"Kandy\",\n  \"note\": null\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
         }
       ]
     }

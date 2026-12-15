@@ -5,6 +5,7 @@ import com.ewaste.rewardsservice.dto.RewardResponse;
 import com.ewaste.rewardsservice.service.RewardService;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
+import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.DeleteMapping;
@@ -33,7 +34,7 @@ public class RewardController {
 
     @PostMapping
     @Operation(summary = "Give reward points for a recycled device")
-    public ResponseEntity<RewardResponse> createReward(@RequestBody RewardRequest request) {
+    public ResponseEntity<RewardResponse> createReward(@Valid @RequestBody RewardRequest request) {
         RewardResponse created = rewardService.createReward(request);
         return ResponseEntity.status(HttpStatus.CREATED).body(created);
     }
@@ -54,7 +55,7 @@ public class RewardController {
     @PutMapping("/{id}")
     @Operation(summary = "Update a reward (points are recalculated)")
     public RewardResponse updateReward(@PathVariable("id") Long id,
-                                       @RequestBody RewardRequest request) {
+                                       @Valid @RequestBody RewardRequest request) {
         return rewardService.updateReward(id, request);
     }
 

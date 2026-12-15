@@ -1,5 +1,7 @@
 package com.ewaste.collectionservice.service;
 
+import com.ewaste.collectionservice.client.DeviceClient;
+import com.ewaste.collectionservice.client.DeviceDTO;
 import com.ewaste.collectionservice.dto.CollectionRequest;
 import com.ewaste.collectionservice.dto.CollectionResponse;
 import com.ewaste.collectionservice.exception.BusinessRuleException;
@@ -7,6 +9,7 @@ import com.ewaste.collectionservice.exception.ResourceNotFoundException;
 import com.ewaste.collectionservice.model.CollectionBooking;
 import com.ewaste.collectionservice.model.CollectionStatus;
 import com.ewaste.collectionservice.repository.CollectionRepository;
+import feign.FeignException;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -22,12 +25,17 @@ public class CollectionServiceImpl implements CollectionService {
 
     private final CollectionRepository collectionRepository;
 
-    public CollectionServiceImpl(CollectionRepository collectionRepository) {
+    // Section 4: Device Check
+    private final DeviceClient deviceClient;
+
+    public CollectionServiceImpl(CollectionRepository collectionRepository, DeviceClient deviceClient) {
         this.collectionRepository = collectionRepository;
+        this.deviceClient = deviceClient;
     }
 
     @Override
     public CollectionResponse createBooking(CollectionRequest request) {
+        checkDevicesBelongToUser(request);
         checkSlotHasSpace(request, null);
 
         CollectionBooking booking = new CollectionBooking(
@@ -60,6 +68,7 @@ public class CollectionServiceImpl implements CollectionService {
     @Override
     public CollectionResponse updateBooking(Long id, CollectionRequest request) {
         CollectionBooking booking = findBookingOrThrow(id);
+        checkDevicesBelongToUser(request);
         checkSlotHasSpace(request, id);
 
         booking.updateDetails(
@@ -94,6 +103,23 @@ public class CollectionServiceImpl implements CollectionService {
             throw new BusinessRuleException("The " + request.timeSlot() + " slot on " + request.pickupDate()
                     + " in " + city + " is full (" + MAX_BOOKINGS_PER_SLOT
                     + " bookings). Please choose another slot or date");
+        }
+    }
+
+    // Section 4: Device Check
+    private void checkDevicesBelongToUser(CollectionRequest request) {
+        for (Long deviceId : request.deviceIds()) {
+            DeviceDTO device;
+            try {
+                device = deviceClient.getDeviceById(deviceId);
+            } catch (FeignException.NotFound ex) {
+                throw new ResourceNotFoundException("Device", deviceId);
+            }
+
+            if (!device.ownerId().equals(request.userId())) {
+                throw new BusinessRuleException("Device " + deviceId + " does not belong to user "
+                        + request.userId());
+            }
         }
     }
 

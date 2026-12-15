@@ -60,7 +60,7 @@
             },
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"userId\": 2,\n  \"deviceIds\": [\n    3\n  ],\n  \"pickupDate\": \"2027-06-15\",\n  \"timeSlot\": \"AFTERNOON\",\n  \"city\": \"Kandy\",\n  \"address\": \"45 Peradeniya Road, Kandy\"\n}",
+              "raw": "{\n  \"userId\": 1,\n  \"deviceIds\": [\n    2\n  ],\n  \"pickupDate\": \"2027-06-15\",\n  \"timeSlot\": \"AFTERNOON\",\n  \"city\": \"Kandy\",\n  \"address\": \"45 Peradeniya Road, Kandy\"\n}",
               "options": {
                 "raw": {
                   "language": "json"
@@ -150,7 +150,7 @@
             },
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"userId\": 1,\n  \"deviceIds\": [\n    1,\n    2,\n    4\n  ],\n  \"pickupDate\": \"2027-06-15\",\n  \"timeSlot\": \"MORNING\",\n  \"city\": \"Colombo\",\n  \"address\": \"14 Temple Road, Colombo 03\"\n}",
+              "raw": "{\n  \"userId\": 1,\n  \"deviceIds\": [\n    1,\n    2\n  ],\n  \"pickupDate\": \"2027-06-15\",\n  \"timeSlot\": \"MORNING\",\n  \"city\": \"Colombo\",\n  \"address\": \"14 Temple Road, Colombo 03\"\n}",
               "options": {
                 "raw": {
                   "language": "json"
@@ -279,7 +279,7 @@
             },
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"userId\": 3,\n  \"deviceIds\": [\n    5\n  ],\n  \"pickupDate\": \"2027-06-15\",\n  \"timeSlot\": \"MORNING\",\n  \"city\": \"Colombo\",\n  \"address\": \"8 Galle Road, Colombo 04\"\n}",
+              "raw": "{\n  \"userId\": 1,\n  \"deviceIds\": [\n    1\n  ],\n  \"pickupDate\": \"2027-06-15\",\n  \"timeSlot\": \"MORNING\",\n  \"city\": \"Colombo\",\n  \"address\": \"8 Galle Road, Colombo 04\"\n}",
               "options": {
                 "raw": {
                   "language": "json"
@@ -310,7 +310,7 @@
             },
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"userId\": 4,\n  \"deviceIds\": [\n    6\n  ],\n  \"pickupDate\": \"2027-06-15\",\n  \"timeSlot\": \"MORNING\",\n  \"city\": \"Colombo\",\n  \"address\": \"22 Duplication Road, Colombo 05\"\n}",
+              "raw": "{\n  \"userId\": 1,\n  \"deviceIds\": [\n    1\n  ],\n  \"pickupDate\": \"2027-06-15\",\n  \"timeSlot\": \"MORNING\",\n  \"city\": \"Colombo\",\n  \"address\": \"22 Duplication Road, Colombo 05\"\n}",
               "options": {
                 "raw": {
                   "language": "json"
@@ -341,7 +341,69 @@
             },
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"userId\": 5,\n  \"deviceIds\": [\n    7\n  ],\n  \"pickupDate\": \"2027-06-15\",\n  \"timeSlot\": \"MORNING\",\n  \"city\": \"Colombo\",\n  \"address\": \"3 Park Street, Colombo 02\"\n}",
+              "raw": "{\n  \"userId\": 1,\n  \"deviceIds\": [\n    1\n  ],\n  \"pickupDate\": \"2027-06-15\",\n  \"timeSlot\": \"MORNING\",\n  \"city\": \"Colombo\",\n  \"address\": \"3 Park Street, Colombo 02\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "14. Book - device does not exist (404)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/collections",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "collections"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"userId\": 1,\n  \"deviceIds\": [\n    999\n  ],\n  \"pickupDate\": \"2027-06-15\",\n  \"timeSlot\": \"EVENING\",\n  \"city\": \"Colombo\",\n  \"address\": \"12 Temple Road, Colombo 03\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "15. Book - device of another user (400)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/collections",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "collections"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"userId\": 2,\n  \"deviceIds\": [\n    1\n  ],\n  \"pickupDate\": \"2027-06-15\",\n  \"timeSlot\": \"EVENING\",\n  \"city\": \"Colombo\",\n  \"address\": \"12 Temple Road, Colombo 03\"\n}",
               "options": {
                 "raw": {
                   "language": "json"

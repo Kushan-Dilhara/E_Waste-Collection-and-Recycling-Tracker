@@ -2,27 +2,29 @@ package com.ewaste.userservice.service;
 
 import com.ewaste.userservice.dto.UserRequest;
 import com.ewaste.userservice.dto.UserResponse;
+import com.ewaste.userservice.dto.UserStatsResponse;
+import com.ewaste.userservice.exception.BusinessRuleException;
 import com.ewaste.userservice.exception.DuplicateResourceException;
 import com.ewaste.userservice.exception.ResourceNotFoundException;
 import com.ewaste.userservice.model.User;
+import com.ewaste.userservice.model.UserStatus;
 import com.ewaste.userservice.model.UserType;
 import com.ewaste.userservice.repository.UserRepository;
+import com.ewaste.userservice.validation.SriLankaDistricts;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.util.EnumMap;
+import java.util.LinkedHashMap;
 import java.util.List;
+import java.util.Map;
 
-/**
- * Service layer: all business rules live here (not in the controller).
- * OOP: POLYMORPHISM - this class is used through the UserService interface.
- */
 @Service
 @Transactional
 public class UserServiceImpl implements UserService {
 
     private final UserRepository userRepository;
 
-    // Constructor injection: Spring passes in the repository automatically
     public UserServiceImpl(UserRepository userRepository) {
         this.userRepository = userRepository;
     }
@@ -40,6 +42,7 @@ public class UserServiceImpl implements UserService {
                 request.phone(),
                 request.address(),
                 request.city(),
+                officialDistrict(request.district()),
                 request.userType());
 
         return UserResponse.from(userRepository.save(user));
@@ -85,9 +88,9 @@ public class UserServiceImpl implements UserService {
                 request.phone(),
                 request.address(),
                 request.city(),
+                officialDistrict(request.district()),
                 request.userType());
 
-        // saveAndFlush writes to the database now, so updatedAt in the response is the new value
         return UserResponse.from(userRepository.saveAndFlush(user));
     }
 
@@ -97,7 +100,49 @@ public class UserServiceImpl implements UserService {
         userRepository.delete(user);
     }
 
-    // ---------- private helpers ----------
+    // Section 1: User Status
+    @Override
+    public UserResponse deactivateUser(Long id) {
+        User user = findUserOrThrow(id);
+        if (!user.isActive()) {
+            throw new BusinessRuleException("User " + id + " is already inactive");
+        }
+        user.deactivate();
+        return UserResponse.from(userRepository.saveAndFlush(user));
+    }
+
+    @Override
+    public UserResponse activateUser(Long id) {
+        User user = findUserOrThrow(id);
+        if (user.isActive()) {
+            throw new BusinessRuleException("User " + id + " is already active");
+        }
+        user.activate();
+        return UserResponse.from(userRepository.saveAndFlush(user));
+    }
+
+    // Section 3: User Statistics
+    @Override
+    @Transactional(readOnly = true)
+    public UserStatsResponse getStats() {
+        Map<UserType, Long> byType = new EnumMap<>(UserType.class);
+        for (UserType type : UserType.values()) {
+            byType.put(type, userRepository.countByUserType(type));
+        }
+
+        Map<String, Long> byDistrict = new LinkedHashMap<>();
+        for (Object[] row : userRepository.countUsersByDistrict()) {
+            String district = row[0] == null ? "Unknown" : (String) row[0];
+            byDistrict.put(district, (Long) row[1]);
+        }
+
+        return new UserStatsResponse(
+                userRepository.count(),
+                userRepository.countByStatus(UserStatus.ACTIVE),
+                userRepository.countByStatus(UserStatus.INACTIVE),
+                byType,
+                byDistrict);
+    }
 
     private User findUserOrThrow(Long id) {
         return userRepository.findById(id)
@@ -106,5 +151,11 @@ public class UserServiceImpl implements UserService {
 
     private String normaliseEmail(String email) {
         return email.trim().toLowerCase();
+    }
+
+    // Section 2: District Validation
+    private String officialDistrict(String district) {
+        return SriLankaDistricts.findOfficialName(district)
+                .orElseThrow(() -> new BusinessRuleException("Unknown district: " + district));
     }
 }

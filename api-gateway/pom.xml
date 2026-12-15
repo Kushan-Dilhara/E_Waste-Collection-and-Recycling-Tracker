@@ -22,13 +22,11 @@
     </properties>
 
     <dependencies>
-        <!-- Spring Cloud Gateway: single entry point on port 8080 -->
         <dependency>
             <groupId>org.springframework.cloud</groupId>
             <artifactId>spring-cloud-starter-gateway</artifactId>
         </dependency>
 
-        <!-- Lets the gateway look services up in Eureka (lb://service-name) -->
         <dependency>
             <groupId>org.springframework.cloud</groupId>
             <artifactId>spring-cloud-starter-netflix-eureka-client</artifactId>

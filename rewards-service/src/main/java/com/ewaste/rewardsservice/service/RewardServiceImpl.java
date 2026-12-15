@@ -2,6 +2,7 @@ package com.ewaste.rewardsservice.service;
 
 import com.ewaste.rewardsservice.dto.RewardRequest;
 import com.ewaste.rewardsservice.dto.RewardResponse;
+import com.ewaste.rewardsservice.exception.DuplicateResourceException;
 import com.ewaste.rewardsservice.exception.ResourceNotFoundException;
 import com.ewaste.rewardsservice.model.RewardClaim;
 import com.ewaste.rewardsservice.repository.RewardRepository;
@@ -23,6 +24,10 @@ public class RewardServiceImpl implements RewardService {
 
     @Override
     public RewardResponse createReward(RewardRequest request) {
+        // Section 3: One Reward Per Device
+        if (rewardRepository.existsByDeviceId(request.deviceId())) {
+            throw new DuplicateResourceException("Device " + request.deviceId() + " has already been rewarded");
+        }
 
         RewardClaim claim = new RewardClaim(
                 request.userId(),
@@ -52,6 +57,11 @@ public class RewardServiceImpl implements RewardService {
     @Override
     public RewardResponse updateReward(Long id, RewardRequest request) {
         RewardClaim claim = findClaimOrThrow(id);
+
+        // Section 3: One Reward Per Device
+        if (rewardRepository.existsByDeviceIdAndIdNot(request.deviceId(), id)) {
+            throw new DuplicateResourceException("Device " + request.deviceId() + " has already been rewarded");
+        }
 
         claim.updateDetails(request.userId(), request.deviceId(), request.deviceType(), request.weightKg());
         return RewardResponse.from(rewardRepository.saveAndFlush(claim));

@@ -11,4 +11,9 @@ import java.util.List;
 public interface RewardRepository extends JpaRepository<RewardClaim, Long> {
 
     List<RewardClaim> findByUserId(Long userId);
+
+    // Section 3: One Reward Per Device
+    boolean existsByDeviceId(Long deviceId);
+
+    boolean existsByDeviceIdAndIdNot(Long deviceId, Long id);
 }

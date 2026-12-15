@@ -15,7 +15,7 @@ public class RewardClaim extends BaseEntity {
     @Column(nullable = false)
     private Long userId;
 
-    @Column(nullable = false)
+    @Column(nullable = false, unique = true)
     private Long deviceId;
 
     @Enumerated(EnumType.STRING)
